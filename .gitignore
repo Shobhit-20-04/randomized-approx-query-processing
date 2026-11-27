@@ -76,3 +76,9 @@ scripts/generate_arch_diagram.py
 AdaLog_Sketch_Comprehensive_Technical_Report.md
 AdaLog_Sketch_Technical_Audit.md
 AdaLog_Sketch_Independent_Verification_Audit.md
+# Publication figures, plots, and paper helper scripts
+results/figures/
+results/plots/
+scripts/build_overleaf_zip.py
+scripts/validate_paper.py
+scripts/verify_paper_bib.py
