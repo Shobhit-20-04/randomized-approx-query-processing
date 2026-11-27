@@ -25,13 +25,12 @@ def build_overleaf_package():
     ]
     
     algo_sty = os.path.join(paper_dir, 'algorithm.sty')
-    if not os.path.exists(algo_sty):
-        # check if it exists in paper_local/latex/algorithm.sty
-        cand = os.path.join(repo_root, 'paper_local', 'latex', 'algorithm.sty')
-        if os.path.exists(cand):
-            algo_sty = cand
     if os.path.exists(algo_sty):
         files_to_pack.append((algo_sty, 'algorithm.sty'))
+
+    svproc_cls = os.path.join(paper_dir, 'svproc.cls')
+    if os.path.exists(svproc_cls):
+        files_to_pack.append((svproc_cls, 'svproc.cls'))
         
     for fname in os.listdir(paper_dir):
         if fname.startswith('fig') and (fname.endswith('.pdf') or fname.endswith('.png')):
@@ -46,17 +45,12 @@ def build_overleaf_package():
             else:
                 print(f"  ! WARNING: {src} does not exist!")
 
-    # Also copy to artifacts directory and paper_local
+    # Also copy to artifacts directory
     artifact_dir = os.environ.get('BRAIN_ARTIFACT_DIR', r'C:\Users\Shobhit\.gemini\antigravity\brain\2e0bfc21-e3c1-4dcc-bfe2-952a1a766a47')
     if os.path.exists(artifact_dir):
         artifact_zip = os.path.join(artifact_dir, 'AdaLog_Sketch_Overleaf_Package.zip')
         shutil.copy2(zip_path, artifact_zip)
         print(f"Copied to artifact dir: {artifact_zip}")
-    
-    paper_local_zip = os.path.join(repo_root, 'paper_local', 'AdaLog_Sketch_Overleaf_Package.zip')
-    if os.path.exists(os.path.dirname(paper_local_zip)):
-        shutil.copy2(zip_path, paper_local_zip)
-        print(f"Copied to paper_local: {paper_local_zip}")
         
     print("Overleaf package successfully created and verified!")
 

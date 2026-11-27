@@ -32,8 +32,8 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = [".", "src", "src/python"]
+where = [".", "src"]
 
 [tool.pytest.ini_options]
-pythonpath = [".", "src", "src/python", "benchmarks"]
+pythonpath = [".", "src"]
 testpaths = ["tests"]

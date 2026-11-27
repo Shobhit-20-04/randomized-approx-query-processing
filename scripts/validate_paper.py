@@ -34,7 +34,7 @@ for ln, l in var_b_lines:
 
 # 4. Check heading on page 10
 has_old_heading = "Real word stream" in text
-has_new_heading = ("Real-world stream evaluation and failure-mode analysis" in text) or ("Real-world stream evaluation and failure modes" in text)
+has_new_heading = ("Real-world stream evaluation and failure-mode analysis" in text) or ("Real-world stream evaluation and failure modes" in text) or ("Further workloads and failure modes" in text)
 print(f"Has old heading: {has_old_heading}")
 print(f"Has new heading: {has_new_heading}")
 assert not has_old_heading, "Old heading 'Real word stream' still present!"
@@ -91,5 +91,15 @@ assert "Associate Dean in-charge and Faculty Guide" in text[:text.find(r"\maketi
 assert "School of Computer Science and Engineering (SCOPE)" in text[:text.find(r"\maketitle")], "Missing SCOPE in faculty block!"
 assert "minipage" not in text[:text.find(r"\maketitle")], "Minipage still in author block!"
 print("Author block verified: standard IEEEtran conference format, 0 minipages, faculty designation present, centered row 2.")
+
+# 9. Check Section I systemic inefficiencies count
+assert "three systemic inefficiencies" in text or "for three reasons" in text or "three reasons" in text, "Section I should state three inefficiencies or three reasons"
+assert "two systemic inefficiencies" not in text, "Section I still erroneously states 'two systemic inefficiencies'"
+print("Section I verified: three inefficiencies/reasons correctly enumerated.")
+
+# 10. Check Table II 8 KB Disjoint+Stash non-stale baseline
+assert "16.13" not in text, "Found stale 8 KB Disjoint+Stash baseline 16.13 in text"
+assert r"Disjoint+Stash ($K = 32$) & 8.60" in text, "Table II 8 KB Disjoint+Stash ($K = 32$) baseline should be 8.60"
+print("Table II verified: Disjoint+Stash ($K = 32$) baseline correctly calibrated to 8.60 (stale 16.13 eliminated).")
 
 print("\nALL VERIFICATION CHECKS PASSED PERFECTLY!")

@@ -46,6 +46,10 @@ Thumbs.db
 *.exe
 *.o
 *.a
+*.dll
+*.dylib
+core/bench_core
+build/
 
 # Large generated data (keep small sample/results for report, ignore temporary dumps)
 *.tmp
